@@ -162,14 +162,15 @@
         color: #fff;
         font-weight: 700;
         text-align: center;
-        padding: 10px 6px;
+        padding: 10px 4px;
         border: 1px solid #d94c57;
-        font-size: 12px;
+        font-size: 11.5px;
       }
       tbody td {
         text-align: center;
-        padding: 8px 6px;
+        padding: 8px 4px;
         border: 1px solid #eee;
+        font-size: 12px;
         white-space: nowrap;
       }
       tbody td.kelurahan {
@@ -192,8 +193,9 @@
         background: #efc4c8;
         font-weight: 800;
         text-align: center;
-        padding: 9px 8px;
+        padding: 9px 4px;
         border: 1px solid #d9a3a8;
+        font-size: 12px;
         white-space: nowrap;
       }
       tfoot td.kelurahan {
@@ -278,11 +280,13 @@
                 <th>JUMLAH</th>
                 <th>PAGU RT (Rp)</th>
                 <th>PAGU RW (Rp)</th>
+                <th>TOTAL PAGU<br />RT RW (Rp)</th>
                 <th>REALISASI RT (Rp)</th>
                 <th>REALISASI RW (Rp)</th>
-                <th>TOTAL REALISASI (Rp)</th>
                 <th>% RT</th>
                 <th>% RW</th>
+                <th>TOTAL REALISASI (Rp)</th>
+                <th>% RT RW</th>
                 <th>TIDAK PENGAJUAN<br />BO PKK</th>
                 <th id="thKet">KETERANGAN</th>
               </tr>
@@ -353,13 +357,14 @@
           const paguRT = num(r["PAGU RT"]) || rt * PAGU_PER_RT;
           const paguRW = num(r["PAGU RW"]) || rw * PAGU_PER_RW;
           return {
-            no: r.NO ?? "",
+            no: r.NO ?? r[""] ?? "",
             kelurahan: r.KELURAHAN ?? "",
             rw,
             rt,
             jumlah: num(r.JUMLAH) || rw + rt,
             paguRT,
             paguRW,
+            paguTotal: paguRT + paguRW,
             realisasiRT: num(r["REALISASI RT"]),
             realisasiRW: num(r["REALISASI RW"]),
             realisasiTotal: num(r["REALISASI RT"]) + num(r["REALISASI RW"]),
@@ -388,11 +393,13 @@
             <td>${d.jumlah}</td>
             <td>${rupiah(d.paguRT)}</td>
             <td>${rupiah(d.paguRW)}</td>
+            <td style="font-weight:700;">${rupiah(d.paguTotal)}</td>
             <td>${rupiah(d.realisasiRT)}</td>
             <td>${rupiah(d.realisasiRW)}</td>
-            <td style="font-weight:700;">${rupiah(d.realisasiTotal)}</td>
             <td>${pct(d.realisasiRT, d.paguRT).toFixed(1)}%</td>
             <td>${pct(d.realisasiRW, d.paguRW).toFixed(1)}%</td>
+            <td style="font-weight:700;">${rupiah(d.realisasiTotal)}</td>
+            <td>${pct(d.realisasiTotal, d.paguTotal).toFixed(1)}%</td>
             <td class="teks">${d.tidakPengajuan}</td>
             ${hasKet ? `<td class="teks">${d.keterangan}</td>` : ""}
           </tr>`,
@@ -409,11 +416,13 @@
             <td>${sum("jumlah")}</td>
             <td>${rupiah(sum("paguRT"))}</td>
             <td>${rupiah(sum("paguRW"))}</td>
+            <td>${rupiah(sum("paguTotal"))}</td>
             <td>${rupiah(sum("realisasiRT"))}</td>
             <td>${rupiah(sum("realisasiRW"))}</td>
-            <td>${rupiah(sum("realisasiTotal"))}</td>
             <td>${pct(sum("realisasiRT"), sum("paguRT")).toFixed(1)}%</td>
             <td>${pct(sum("realisasiRW"), sum("paguRW")).toFixed(1)}%</td>
+            <td>${rupiah(sum("realisasiTotal"))}</td>
+            <td>${pct(sum("realisasiTotal"), sum("paguTotal")).toFixed(1)}%</td>
             <td></td>
             ${hasKet ? "<td></td>" : ""}
           </tr>`;
